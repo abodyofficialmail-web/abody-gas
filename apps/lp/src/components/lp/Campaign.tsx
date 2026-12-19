@@ -1,4 +1,4 @@
-import { CampaignMedal } from "./CampaignMedal";
+import { CampaignSession } from "./CampaignSession";
 import {
   CAMPAIGN_OFFER,
   CAMPAIGN_PERIOD,
@@ -12,9 +12,9 @@ export function LPCampaign() {
   return (
     <section id="campaign" className="py-12 sm:py-16 bg-abody-teal/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="bg-white rounded-2xl overflow-hidden shadow-soft border border-abody-teal/20 grid md:grid-cols-[2fr_3fr]">
-          <div className="relative h-56 sm:h-72 md:h-auto">
-            <CampaignMedal />
+        <div className="bg-white rounded-2xl overflow-hidden shadow-soft border border-abody-teal/20 grid lg:grid-cols-[2fr_3fr]">
+          <div className="relative aspect-[2/1] min-h-[190px] lg:aspect-auto">
+            <CampaignSession />
           </div>
           <div className="p-6 sm:p-8 text-center">
             <p className="inline-block text-sm font-bold text-red-600 bg-red-50 border border-red-200 rounded-full px-3 py-1 mb-3">

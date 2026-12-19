@@ -4,7 +4,6 @@ import { LPInstagramReels } from "@/components/lp/InstagramReels";
 import { LPPrice } from "@/components/lp/Price";
 import { LPCampaign } from "@/components/lp/Campaign";
 import { LPFeatures } from "@/components/lp/Features";
-import { LPAIDiagnosis } from "@/components/lp/AIDiagnosis";
 import { LPBeforeAfter } from "@/components/lp/BeforeAfter";
 import { LPReviews } from "@/components/lp/Reviews";
 import { LPStep } from "@/components/lp/Step";
@@ -20,10 +19,9 @@ export default function Page() {
       <main className="pb-56 sm:pb-64">
         <LPHero />
         <LPInstagramReels />
-        <LPPrice />
         <LPCampaign />
+        <LPPrice />
         <LPFeatures />
-        <LPAIDiagnosis />
         <LPBeforeAfter />
         <LPReviews />
         <LPStep />

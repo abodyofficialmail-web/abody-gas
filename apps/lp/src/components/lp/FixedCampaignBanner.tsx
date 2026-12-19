@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CampaignStoreModal } from "./CampaignStoreModal";
 import { usePathname } from "next/navigation";
-import { CampaignMedal } from "./CampaignMedal";
+import { CampaignSession } from "./CampaignSession";
 import {
   CAMPAIGN_PRICE,
   REGULAR_PRICE,
@@ -27,7 +27,7 @@ export function LPFixedCampaignBanner() {
             aria-label="ボディメイクキャンペーンを見る"
           >
             <div className="relative w-16 h-11 sm:w-20 sm:h-14 shrink-0 rounded-xl overflow-hidden flex-shrink-0 bg-neutral-100 flex items-center justify-center">
-              <CampaignMedal compact />
+              <CampaignSession compact />
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-sm sm:text-base font-bold text-abody-teal">{CAMPAIGN_TITLE}</p>

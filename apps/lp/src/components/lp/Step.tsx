@@ -41,28 +41,28 @@ const STEPS = [
 
 export function LPStep() {
   return (
-    <section className="py-14 sm:py-16 bg-white">
+    <section className="py-10 sm:py-16 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <h2 className="text-base sm:text-lg font-bold text-center text-neutral-900 mb-10 sm:mb-12 tracking-wide">無料体験の流れ</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <h2 className="text-base sm:text-lg font-bold text-center text-neutral-900 mb-6 sm:mb-12 tracking-wide">無料体験の流れ</h2>
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {STEPS.map((step) => {
             const Icon = step.icon;
             return (
               <div key={step.title} className="group min-w-0">
-                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-4 shadow-soft bg-neutral-100">
+                <div className="relative aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden mb-2 sm:mb-4 shadow-soft bg-neutral-100">
                   <Image
                     src={step.image}
                     alt={step.imageAlt}
                     fill
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 1023px) 50vw, 370px"
                   />
-                  <div className="absolute top-3 left-3 w-10 h-10 rounded-xl bg-abody-teal/90 flex items-center justify-center shadow-md">
-                    <Icon className="w-5 h-5 text-white" strokeWidth={2} />
+                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3 w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-abody-teal/90 flex items-center justify-center shadow-md">
+                    <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-white" strokeWidth={2} />
                   </div>
                 </div>
-                <h3 className="text-sm font-bold text-neutral-900 mb-2">{step.title}</h3>
-                <p className="text-neutral-600 text-xs leading-relaxed">{step.description}</p>
+                <h3 className="text-xs sm:text-sm font-bold text-neutral-900 mb-1 sm:mb-2">{step.title}</h3>
+                <p className="text-neutral-600 text-[11px] sm:text-xs leading-snug sm:leading-relaxed">{step.description}</p>
               </div>
             );
           })}
