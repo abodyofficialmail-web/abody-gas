@@ -1,4 +1,3 @@
-export const CAMPAIGN_IMAGE = "/features/training.png";
 export const CAMPAIGN_TITLE = "12月キャンペーン";
 export const CAMPAIGN_SUBTITLE = "今年最後のボディメイク応援キャンペーン";
 export const CAMPAIGN_PERIOD = "12月限定";

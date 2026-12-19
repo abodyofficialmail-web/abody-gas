@@ -603,3 +603,106 @@ button:disabled {
     min-height: 32px;
   }
 }
+
+/* Campaign artwork scales to the shorter edge of its frame. */
+.offer-scene {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 27% 5% at 50% 93%, #032f3abc, transparent),
+    radial-gradient(ellipse at 40% 25%, #3ee0c1, #0a948e 48%, #034052 110%);
+}
+.offer-scene::before, .offer-scene::after {
+  content: "";
+  position: absolute;
+  width: 11cqmin;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  top: 15%;
+  left: 9%;
+  background: radial-gradient(circle at 30% 23%, white, #fff0ac 13%, #e6a244 51%, #96521e 70%, #ffe295 85%);
+  box-shadow: 0 3cqmin 4cqmin #06434955;
+}
+.offer-scene::after {
+  width: 15cqmin;
+  inset: auto 7% 12% auto;
+  background: radial-gradient(circle at 32% 23%, white, #87fff4 12%, #07b6a7 48%, #005365 72%, #53f5d7 85%);
+}
+.offer-orbit {
+  position: absolute;
+  width: 137cqmin;
+  height: 49cqmin;
+  border: 1px solid #d4fff79c;
+  border-radius: 50%;
+  transform: rotate(-23deg);
+  box-shadow: 0 0 0 5cqmin #abffeb13, 0 0 0 12cqmin #b4fff710;
+}
+.offer-medal {
+  width: 75cqmin;
+  height: 75cqmin;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(240cqmin) rotateX(9deg) rotateY(-15deg);
+}
+.offer-medal i, .offer-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(110deg,#955326,#ffd37a 13%,#ae6828 35%,#fff0ac 65%,#955326 88%,#ffeaa1);
+}
+.offer-face {
+  transform: translateZ(.25cqmin);
+  background: conic-gradient(from 15deg,#ffdb7d,#fffada,#c88a32,#fff0ad,#e4a341,#fffadd,#db9b34,#ffdb7d);
+  box-shadow: inset 0 0 0 .5cqmin #fff1b0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff4c0;
+  font: 900 6cqmin/1 Arial, sans-serif;
+  overflow: hidden;
+}
+.offer-face::before, .offer-face::after {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border-radius: inherit;
+  background: linear-gradient(145deg,#127c7a,#06283d 75%);
+  box-shadow: inset 0 1cqmin 3cqmin #001932, inset 0 0 0 1.8cqmin #063646;
+  outline: .38cqmin solid #f6d680;
+  outline-offset: -2.5cqmin;
+}
+.offer-face::after {
+  inset: 0;
+  background: linear-gradient(110deg,transparent 38%,#fffee449 48%,transparent 56%) 100% 0 / 320% 100%;
+  box-shadow: none;
+  outline: none;
+}
+.offer-face > * { position: relative; }
+.offer-face span { letter-spacing: .8cqmin; font-size: 4cqmin; }
+.offer-face strong {
+  font: inherit;
+  font-size: 29cqmin;
+  letter-spacing: -1.8cqmin;
+  color: #fff;
+  text-shadow: 0 1cqmin #82cccb, 0 2cqmin 3cqmin #001527;
+}
+.offer-face small { font-size: .49em; letter-spacing: -.4cqmin; margin-left: 1cqmin; }
+.offer-face b { letter-spacing: 1cqmin; margin-top: 1cqmin; font-size: 8cqmin; }
+.offer-scene.is-compact .offer-medal { transform: scale(1.25); }
+.offer-scene.is-compact .offer-face span { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .offer-scene:not(.is-compact) .offer-medal { animation: medal-turn 4.8s ease-in-out infinite; }
+  .offer-scene:not(.is-compact) .offer-face::after { animation: medal-light 4.8s ease-in-out infinite; }
+}
+@keyframes medal-turn {
+  50% { transform: perspective(240cqmin) translateY(-4cqmin) rotateX(-6deg) rotateY(18deg); }
+}
+@keyframes medal-light {
+  0%, 15% { background-position: 100% 0; }
+  60%, 100% { background-position: 0 0; }
+}

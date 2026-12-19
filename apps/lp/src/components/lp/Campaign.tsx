@@ -1,6 +1,5 @@
-import Image from "next/image";
+import { CampaignMedal } from "./CampaignMedal";
 import {
-  CAMPAIGN_IMAGE,
   CAMPAIGN_OFFER,
   CAMPAIGN_PERIOD,
   CAMPAIGN_PRICE,
@@ -14,8 +13,8 @@ export function LPCampaign() {
     <section id="campaign" className="py-12 sm:py-16 bg-abody-teal/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="bg-white rounded-2xl overflow-hidden shadow-soft border border-abody-teal/20 grid md:grid-cols-[2fr_3fr]">
-          <div className="relative h-48 md:h-auto">
-            <Image src={CAMPAIGN_IMAGE} alt="" fill className="object-cover" sizes="(max-width: 767px) 100vw, 440px" />
+          <div className="relative h-56 sm:h-72 md:h-auto">
+            <CampaignMedal />
           </div>
           <div className="p-6 sm:p-8 text-center">
             <p className="inline-block text-sm font-bold text-red-600 bg-red-50 border border-red-200 rounded-full px-3 py-1 mb-3">

@@ -12,7 +12,7 @@ const SERVICES = [
   },
   {
     title: "ストレッチ",
-    src: "/features/stretch.jpg",
+    src: "/features/stretch.png",
     alt: "パーソナルストレッチの様子",
     objectPosition: "object-[center_32%]",
   },
