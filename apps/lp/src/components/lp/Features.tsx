@@ -7,7 +7,7 @@ import Image from "next/image";
 /** 写真は public/features/ の同名ファイルを差し替えるだけで更新できます。 */
 const PHOTOS = {
   training: "/features/training.png",
-  stretch: "/features/stretch.png",
+  stretch: "/features/stretch.jpg",
   pilates: "/features/pilates.png",
   continue: "/features/continue.png",
   goalMuscle: "/features/goal-muscle.jpg",
