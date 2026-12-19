@@ -1,79 +1,39 @@
-"use client";
-
-import Image from "next/image";
+import { CampaignSession } from "./CampaignSession";
 import {
-  CAMPAIGN_FIRST_MONTH_ORIGINAL,
-  CAMPAIGN_FIRST_MONTH_PRICE,
-  CAMPAIGN_FIRST_MONTH_SPECIAL,
-  CAMPAIGN_GIFT,
-  CAMPAIGN_IMAGE,
-  CAMPAIGN_IMAGE_ALT,
-  CAMPAIGN_LIMIT,
+  CAMPAIGN_OFFER,
   CAMPAIGN_PERIOD,
+  CAMPAIGN_PRICE,
   CAMPAIGN_SUBTITLE,
   CAMPAIGN_TITLE,
+  REGULAR_PRICE,
 } from "@/lib/campaign";
 
 export function LPCampaign() {
   return (
     <section id="campaign" className="py-12 sm:py-16 bg-abody-teal/5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="bg-white rounded-2xl overflow-hidden shadow-soft border border-abody-teal/20">
-          <div className="flex justify-center items-center w-full bg-neutral-100">
-            <div className="relative w-full max-w-[720px] aspect-[1024/543] mx-auto">
-              <Image
-                src={CAMPAIGN_IMAGE}
-                alt={CAMPAIGN_IMAGE_ALT}
-                fill
-                className="object-contain"
-                sizes="(max-width: 768px) 100vw, 720px"
-                priority
-              />
-            </div>
+        <div className="bg-white rounded-2xl overflow-hidden shadow-soft border border-abody-teal/20 grid lg:grid-cols-[2fr_3fr]">
+          <div className="relative aspect-[2/1] min-h-[190px] lg:aspect-auto">
+            <CampaignSession />
           </div>
           <div className="p-6 sm:p-8 text-center">
-            <p className="inline-block text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-full px-3 py-1 mb-3">
-              {CAMPAIGN_LIMIT}
+            <p className="inline-block text-sm font-bold text-red-600 bg-red-50 border border-red-200 rounded-full px-3 py-1 mb-3">
+              {CAMPAIGN_PERIOD}
             </p>
-            <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-2 tracking-wide">
-              {CAMPAIGN_TITLE}
-            </h2>
+            <h2 className="text-lg font-bold text-neutral-900 mb-2">{CAMPAIGN_TITLE}</h2>
             <p className="text-sm text-neutral-600 mb-6">{CAMPAIGN_SUBTITLE}</p>
-
-            <div className="text-left max-w-lg mx-auto space-y-5 text-neutral-700 text-sm sm:text-base">
-              <p>
-                パーソナルトレーニング受け放題
-              </p>
-              <p>
-                初月月会費
-                <span className="line-through text-neutral-400 mx-1">
-                  {CAMPAIGN_FIRST_MONTH_ORIGINAL}
-                </span>
-                <span className="text-neutral-900 font-bold">
-                  {CAMPAIGN_FIRST_MONTH_PRICE}
-                </span>
-                <span className="block mt-1">
-                  さらに{CAMPAIGN_LIMIT}
-                  <span className="text-abody-teal font-bold text-lg sm:text-xl ml-1">
-                    {CAMPAIGN_FIRST_MONTH_SPECIAL}（税別）
-                  </span>
-                </span>
-              </p>
-
-              <ul className="space-y-2 list-none">
-                <li>🎁 <span className="font-bold text-abody-teal">体験トレーニング無料</span></li>
-                <li>🎁 <span className="font-bold text-abody-teal">入会金無料</span></li>
-                <li>🎁 <span className="font-bold text-abody-teal">{CAMPAIGN_GIFT}</span></li>
-              </ul>
-
-              <p className="text-sm text-neutral-600">
-                📅 キャンペーン期間：{CAMPAIGN_PERIOD}
-              </p>
-
-              <p className="text-neutral-600 text-xs sm:text-sm">
-                ※先着順のため定員に達し次第終了となります。残り枠は店舗により異なります。
-              </p>
-            </div>
+            <p className="font-bold text-xl">{CAMPAIGN_OFFER}</p>
+            <p className="text-sm text-neutral-600 mt-2">通常月額 {REGULAR_PRICE}（税込）</p>
+            <p className="font-bold text-abody-teal mb-5">
+              <span className="text-3xl sm:text-4xl">{CAMPAIGN_PRICE}</span>/月（税込）
+            </p>
+            <ul className="grid grid-cols-2 gap-2 text-sm font-bold">
+              {["通い放題", "完全個室", "月10回保証", "プロテイン提供あり"].map((item) => (
+                <li key={item} className="bg-abody-teal/5 rounded-lg p-2">{item}</li>
+              ))}
+            </ul>
+            <p className="text-xs text-neutral-600 mt-3">※恵比寿店はプロテインの提供がありません</p>
+            <p className="mt-4 text-sm">LINEで無料体験を予約できます。</p>
           </div>
         </div>
       </div>

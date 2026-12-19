@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { LINE_URL_BY_STORE } from "@/lib/constants";
 import { navigateToStoreLine } from "@/lib/googleAdsTracking";
-import { CAMPAIGN_REMAINING_SLOTS, CAMPAIGN_STORES } from "@/lib/campaign";
+import { CAMPAIGN_STORES } from "@/lib/campaign";
 import { X } from "lucide-react";
 
 function LineLinkModal({ storeId, url, className, children }: { storeId: string; url: string; className: string; children: React.ReactNode }) {
@@ -36,7 +36,6 @@ export function CampaignStoreModal({ isOpen, onClose }: Props) {
     };
     document.addEventListener("keydown", handleEscape);
     document.body.style.overflow = "hidden";
-    window.scrollTo(0, 0);
     return () => {
       document.removeEventListener("keydown", handleEscape);
       document.body.style.overflow = "";
@@ -64,7 +63,7 @@ export function CampaignStoreModal({ isOpen, onClose }: Props) {
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-full text-neutral-500 hover:bg-neutral-100 hover:text-neutral-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-abody-teal"
+            className="w-auto bg-transparent p-2 rounded-full text-neutral-500 hover:bg-neutral-100 hover:text-neutral-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-abody-teal"
             aria-label="閉じる"
           >
             <X className="w-5 h-5" />
@@ -72,7 +71,7 @@ export function CampaignStoreModal({ isOpen, onClose }: Props) {
         </div>
         <div className="p-6 space-y-4">
           <p className="text-sm text-neutral-600">
-            ボディメイクキャンペーンの残り枠は店舗により異なります。予約はLINEで完了します。
+            ご希望の店舗を選び、LINEで無料体験をご予約ください。
           </p>
           {CAMPAIGN_STORES.map((store) => (
             <div
@@ -81,9 +80,6 @@ export function CampaignStoreModal({ isOpen, onClose }: Props) {
             >
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-neutral-900">{store.name}</p>
-                <p className="text-sm text-neutral-600 mt-0.5">
-                  残り{CAMPAIGN_REMAINING_SLOTS[store.id]}名
-                </p>
               </div>
               <LineLinkModal
                 storeId={store.id}

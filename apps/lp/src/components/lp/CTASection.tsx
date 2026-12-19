@@ -1,7 +1,7 @@
 "use client";
 import { LINE_URL_BY_STORE } from "@/lib/constants";
 import { navigateToStoreLine } from "@/lib/googleAdsTracking";
-import { CAMPAIGN_REMAINING_SLOTS, CAMPAIGN_STORES } from "@/lib/campaign";
+import { CAMPAIGN_STORES } from "@/lib/campaign";
 
 function LineButton({
   storeId,
@@ -68,9 +68,6 @@ export function LPCTASection() {
                 >
                   {store.name}の無料体験を予約
                 </LineButton>
-                <p className="text-xs font-medium text-abody-teal">
-                  ボディメイクCP 残り{CAMPAIGN_REMAINING_SLOTS[store.id]}名
-                </p>
               </div>
             ))}
           </div>

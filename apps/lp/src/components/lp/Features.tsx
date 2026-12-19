@@ -1,23 +1,19 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Dumbbell } from "lucide-react";
 import Image from "next/image";
-import {
-  Bell,
-  Brain,
-  ClipboardList,
-  Dumbbell,
-  LineChart,
-  MessageSquare,
-} from "lucide-react";
 
 /** 写真は public/features/ の同名ファイルを差し替えるだけで更新できます。 */
 const PHOTOS = {
   training: "/features/training.png",
-  stretch: "/features/stretch.png",
+  stretch: "/features/stretch.jpg",
   pilates: "/features/pilates.png",
   continue: "/features/continue.png",
-  goalMuscle: "/features/goal-muscle.png",
-  goalFlexibility: "/features/goal-flexibility.png",
-  goalPosture: "/features/goal-posture.png",
-  goalDiet: "/features/goal-diet.png",
+  goalMuscle: "/features/goal-muscle.jpg",
+  goalFlexibility: "/features/goal-flexibility.jpg",
+  goalPosture: "/features/goal-posture.jpg",
+  goalDiet: "/features/goal-diet.jpg",
 } as const;
 
 const SERVICES = [
@@ -52,25 +48,15 @@ const SERVICES = [
   },
 ] as const;
 
-const CONTINUE_REASONS = [
-  { icon: Bell, title: "LINEでリマインド", body: "通うタイミングを逃さない。" },
-  { icon: Brain, title: "意識から変えられる", body: "習慣化までトレーナーが伴走します。" },
-  {
-    icon: ClipboardList,
-    title: "毎回届くセッション内容とアンケート",
-    body: "やったこと・感じたことがその場で残ります。",
-  },
-  {
-    icon: MessageSquare,
-    title: "トレーナーからのフィードバック",
-    body: "自分の頑張りや成長を、毎回実感できます。",
-  },
-  {
-    icon: LineChart,
-    title: "マイカルテで成長が見える",
-    body: "体型のビフォーアフターや、重量の伸びを確認できます。",
-  },
-] as const;
+const REASONS = [
+  { photo: "/features/continue-line.jpg", title: "ラインで簡単予約&リマインド", points: ["ラインで簡単に予約できる", "通うタイミングを逃さない"] },
+  { photo: "/features/continue-private.jpg", title: "個室でマンツーマン", points: ["周りの目を気にせず集中できる", "毎回トレーナーがついてメニューを組む"] },
+  { photo: "/features/continue-session.jpg", title: "毎回届くセッション内容とアンケート", points: ["やったこと・感じたことがその場で残ります"] },
+  { photo: PHOTOS.continue, title: "トレーナーからのフィードバック", points: ["自分の頑張りや成長を、毎回実感できます"] },
+  { photo: "/features/continue-karte.jpg", title: "マイカルテで成長が見える", points: ["体型のビフォーアフターを確認できる", "重量の伸びを確認できる"] },
+  { photo: "/features/continue-bodycare.jpg", title: "ピラティスやパーソナルストレッチも受け放題", points: ["柔軟性や体幹アップも同じ料金内", "調子に合わせてメニューを切り替えられる"] },
+  { photo: "/features/continue-place.jpg", title: "他店舗利用やオンラインセッションも可能", points: ["受け放題のマンツーマンはそのまま", "近くに行く日は、近くの店舗でセッション", "雨の日は自宅からオンラインに切り替えられる"] },
+];
 
 const GOALS = [
   {
@@ -116,128 +102,123 @@ function PhotoFrame({
   );
 }
 
+function ReasonCarousel() {
+  const track = useRef<HTMLDivElement>(null);
+  const [current, setCurrent] = useState(0);
+  function go(index: number) {
+    const el = track.current;
+    if (!el) return;
+    const next = (index + REASONS.length) % REASONS.length;
+    el.scrollTo({ left: next * el.clientWidth, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }
+  const arrow = "w-10 h-10 p-0 rounded-full border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100 flex items-center justify-center";
+  return (
+    <div className="bg-neutral-50 py-14 sm:py-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <p className="text-center text-abody-teal text-xs font-bold tracking-widest mb-3">CONTINUE</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-center mb-8">継続できる仕組み</h2>
+        <div ref={track} className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide"
+          onScroll={({ currentTarget: el }) => setCurrent(Math.max(0, Math.min(REASONS.length - 1, Math.round(el.scrollLeft / el.clientWidth))))}>
+          {REASONS.map((item, i) => (
+            <article key={item.title} className="flex-[0_0_100%] min-w-0 snap-center px-1">
+              <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div className="relative mb-2.5 mr-2.5">
+                  <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-abody-teal to-[#07332f] translate-x-2 translate-y-2" />
+                  <PhotoFrame src={item.photo} alt={item.title} className="aspect-[16/9] rounded-3xl shadow-soft bg-white [&_img]:object-contain" />
+                </div>
+                <div>
+                  <p className="text-abody-teal font-bold text-sm mb-2">0{i + 1}</p>
+                  <h3 className="text-xl sm:text-2xl font-bold mb-5">{item.title}</h3>
+                  <ul className="space-y-3 text-sm sm:text-base list-disc pl-4 marker:text-abody-teal">
+                    {item.points.map(point => <li key={point}>{point}</li>)}
+                  </ul>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="mt-5 flex items-center justify-center gap-2">
+          <button type="button" className={arrow} aria-label="前へ" onClick={() => go(current - 1)}><ChevronLeft /></button>
+          {REASONS.map((item, i) => (
+            <button key={item.title} type="button" aria-label={item.title} aria-pressed={current === i}
+              className={`rounded-full p-0 h-2 ${current === i ? "w-6 bg-abody-teal" : "w-2 bg-neutral-300"}`} onClick={() => go(i)} />
+          ))}
+          <button type="button" className={arrow} aria-label="次へ" onClick={() => go(current + 1)}><ChevronRight /></button>
+        </div>
+        <p className="mt-3 text-center text-xs text-neutral-500">{current + 1} / {REASONS.length}</p>
+      </div>
+    </div>
+  );
+}
+
 export function LPFeatures() {
   return (
     <section id="features" className="bg-white">
-      <div className="bg-neutral-900 text-white px-6 py-14 sm:py-20 text-center">
-        <p className="text-abody-teal text-[11px] sm:text-xs font-bold tracking-[0.35em] mb-4">
-          FEATURES
-        </p>
-        <h2 className="font-shippori text-2xl sm:text-4xl leading-relaxed tracking-wide">
-          Abodyは、
-          <span className="text-abody-teal">料金内</span>
-          で
-          <br className="sm:hidden" />
-          全部受け放題。
+      <div className="relative overflow-hidden px-6 py-16 sm:py-24 text-center text-white bg-gradient-to-br from-[#11675e] via-[#07332f] to-[#021716]">
+        <div className="absolute -left-1/4 top-0 h-full w-1/2 rotate-12 bg-gradient-to-b from-white/10 to-transparent" />
+        <p className="mb-5 text-xs font-bold tracking-[0.38em] text-teal-100">FEATURES</p>
+        <h2 className="text-2xl sm:text-4xl font-bold leading-relaxed tracking-wide">
+          Abodyは、<span className="text-teal-200">料金内</span>で<br className="sm:hidden" />全部受け放題。
         </h2>
-        <p className="mt-4 text-sm sm:text-base text-white/70">
-          パーソナルも、ストレッチも、ピラティスも。
-          <br className="sm:hidden" />
-          追加料金なく通い放題。
-        </p>
+        <div className="mt-7 flex flex-wrap justify-center gap-2">
+          {["パーソナル", "ストレッチ", "ピラティス"].map(item => <span key={item} className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs sm:text-sm">{item}</span>)}
+        </div>
+        <p className="mt-5 text-sm sm:text-base text-white/70">追加料金なく通い放題。</p>
       </div>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-16 sm:space-y-24">
-        {SERVICES.map((service, index) => {
-          const imageLeft = index % 2 === 0;
-          return (
-            <article
-              key={service.no}
-              className="grid md:grid-cols-2 gap-8 md:gap-12 items-center"
-            >
-              <div className={imageLeft ? "md:order-1" : "md:order-2"}>
-                <PhotoFrame
-                  src={service.photo}
-                  alt={service.alt}
-                  className="aspect-[16/10] rounded-3xl shadow-soft"
-                />
-              </div>
-              <div className={imageLeft ? "md:order-2" : "md:order-1"}>
-                <p className="text-abody-teal font-bold text-sm tracking-[0.25em] mb-2">
-                  {service.no}
-                </p>
-                <h3 className="font-shippori text-xl sm:text-3xl text-neutral-900 tracking-wide mb-5">
-                  {service.title}
-                </h3>
-                <ul className="space-y-3">
-                  {service.points.map((point) => (
-                    <li key={point} className="flex items-start gap-3 text-sm sm:text-base text-neutral-700">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-abody-teal" />
-                      <span className="leading-relaxed">{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-
-      <div className="bg-neutral-50 py-14 sm:py-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <p className="text-center text-abody-teal text-[11px] sm:text-xs font-bold tracking-[0.35em] mb-3">
-            CONTINUE
-          </p>
-          <h2 className="font-shippori text-xl sm:text-3xl text-center text-neutral-900 tracking-wide mb-10 sm:mb-14">
-            継続できる理由
-          </h2>
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-            <PhotoFrame
-              src={PHOTOS.continue}
-              alt="セッション後のフィードバックの様子"
-              className="aspect-[4/5] sm:aspect-[5/4] md:aspect-[4/5] rounded-3xl shadow-soft max-h-[520px]"
-            />
-            <ul className="space-y-5">
-              {CONTINUE_REASONS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <li key={item.title} className="flex gap-4">
-                    <div className="w-11 h-11 shrink-0 rounded-2xl bg-abody-teal/10 flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-abody-teal" strokeWidth={1.6} />
+      <div className="bg-[#f4faf8] px-4 sm:px-6 py-14 sm:py-20">
+        <div className="max-w-6xl mx-auto space-y-16 sm:space-y-24">
+          {SERVICES.map((service, i) => (
+            <article key={service.no} className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+              <div className={i % 2 ? "md:order-2 ml-2.5" : "mr-2.5"}>
+                <div className="relative mb-2.5">
+                  <div className={`absolute inset-0 rounded-3xl bg-gradient-to-br from-abody-teal to-[#07332f] translate-y-2 ${i % 2 ? "-translate-x-2" : "translate-x-2"}`} />
+                  <div className="relative overflow-hidden aspect-[16/10] rounded-3xl shadow-soft">
+                    <Image src={service.photo} alt={service.alt} fill className={i === 1 ? "object-cover object-[center_32%]" : "object-cover"} sizes="(max-width: 768px) 100vw, 560px" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07332f]/90 via-[#07332f]/25 to-transparent" />
+                    <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6">
+                      <p className="text-abody-teal font-bold text-sm mb-1">{service.no}</p>
+                      <h3 className="text-white text-xl sm:text-2xl font-bold">{service.title}</h3>
                     </div>
-                    <div>
-                      <p className="font-bold text-neutral-900 text-sm sm:text-base">{item.title}</p>
-                      <p className="text-neutral-600 text-xs sm:text-sm mt-1 leading-relaxed">
-                        {item.body}
-                      </p>
-                    </div>
+                  </div>
+                </div>
+              </div>
+              <ul className="space-y-4">
+                {service.points.map(point => (
+                  <li key={point} className="flex gap-3 text-sm sm:text-base text-neutral-700 border-b border-abody-teal/15 pb-4 last:border-0 last:pb-0">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-abody-teal" />{point}
                   </li>
-                );
-              })}
-            </ul>
-          </div>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </div>
-
+      <ReasonCarousel />
       <div className="py-14 sm:py-20 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <p className="text-center text-abody-teal text-[11px] sm:text-xs font-bold tracking-[0.35em] mb-3">
-            YOUR PLAN
-          </p>
-          <h2 className="font-shippori text-xl sm:text-3xl text-center text-neutral-900 tracking-wide leading-relaxed mb-10 sm:mb-14">
-            自分にあったパーソナルで
-            <br />
-            最短でボディメイクしませんか？
+          <p className="text-center text-abody-teal text-xs font-bold tracking-widest mb-3">YOUR PLAN</p>
+          <h2 className="text-xl sm:text-2xl font-bold text-center leading-relaxed mb-10 sm:mb-14">
+            自分にあったパーソナルで<br />最短でボディメイク
           </h2>
-          <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6">
             {GOALS.map((goal) => (
               <article
                 key={goal.want}
-                className="group bg-white rounded-3xl overflow-hidden border border-neutral-100 shadow-soft"
+                className="group bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-neutral-100 shadow-soft"
               >
                 <PhotoFrame
                   src={goal.photo}
                   alt={goal.alt}
                   className="aspect-[16/9] group-hover:[&_img]:scale-105 [&_img]:transition-transform [&_img]:duration-500"
                 />
-                <div className="p-5 sm:p-6">
-                  <div className="flex items-start gap-2 mb-3">
+                <div className="p-3 sm:p-6">
+                  <div className="flex items-start gap-1.5 sm:gap-2 mb-2 sm:mb-3">
                     <Dumbbell className="w-4 h-4 text-abody-teal mt-1 shrink-0" strokeWidth={1.8} />
-                    <h3 className="font-bold text-neutral-900 text-sm sm:text-base leading-snug">
+                    <h3 className="font-bold text-neutral-900 text-xs sm:text-base leading-snug">
                       {goal.want}
                     </h3>
                   </div>
-                  <p className="text-abody-teal font-bold text-sm sm:text-base leading-snug">
+                  <p className="text-abody-teal font-bold text-xs sm:text-base leading-snug">
                     {goal.plan}
                   </p>
                   {"note" in goal && goal.note && (

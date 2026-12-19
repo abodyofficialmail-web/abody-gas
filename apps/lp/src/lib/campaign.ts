@@ -1,25 +1,9 @@
-/** ボディメイクキャンペーン（LP共通） */
-export const CAMPAIGN_IMAGE = "/campaign.jpg";
-export const CAMPAIGN_IMAGE_ALT =
-  "Abody ボディメイクキャンペーン 先着5名限定 初月980円 パーソナルトレーニング受け放題";
-
-export const CAMPAIGN_TITLE = "鍛えて整える ボディメイクキャンペーン";
-export const CAMPAIGN_SUBTITLE = "無理なく続くから、継続できる。";
-export const CAMPAIGN_PERIOD = "9.1（火）〜 9.23（水）";
-export const CAMPAIGN_LIMIT = "先着5名限定";
-export const CAMPAIGN_FIRST_MONTH_ORIGINAL = "30,800円";
-export const CAMPAIGN_FIRST_MONTH_PRICE = "9,800円";
-export const CAMPAIGN_FIRST_MONTH_SPECIAL = "980円";
-export const CAMPAIGN_GIFT =
-  "パーソナルストレッチ＋筋膜リリース 30分×2回プレゼント";
-
-export const CAMPAIGN_REMAINING_SLOTS: Record<string, number> = {
-  shinjuku: 5,
-  ueno: 5,
-  sakuragicho: 5,
-  ebisu: 5,
-  fukuoka: 5,
-};
+export const CAMPAIGN_TITLE = "12月キャンペーン";
+export const CAMPAIGN_SUBTITLE = "今年最後のボディメイク応援キャンペーン";
+export const CAMPAIGN_PERIOD = "12月限定";
+export const REGULAR_PRICE = "30,800円";
+export const CAMPAIGN_PRICE = "15,400円";
+export const CAMPAIGN_OFFER = "最初の2ヶ月 半額";
 
 export const CAMPAIGN_STORES = [
   {
@@ -55,4 +39,4 @@ export const CAMPAIGN_STORES = [
 ] as const;
 
 export const CAMPAIGN_BAR_TEXT =
-  "【ボディメイクCP】先着5名 初月980円｜体験・入会金無料｜9/1〜9/23";
+  `【${CAMPAIGN_TITLE}】${CAMPAIGN_OFFER} ${CAMPAIGN_PRICE}/月（税込）`;
