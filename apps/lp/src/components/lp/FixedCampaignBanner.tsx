@@ -17,7 +17,7 @@ export function LPFixedCampaignBanner() {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-[100] bg-white shadow-[0_-4px_24px_rgba(0,0,0,0.12)] border-t border-abody-teal/20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 sm:[&>.shrink-0]:w-auto">
           <a
             href="#campaign"
             className="flex-1 min-w-0 flex items-center gap-3 sm:gap-4 group"
