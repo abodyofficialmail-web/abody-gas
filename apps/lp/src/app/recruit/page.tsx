@@ -1,230 +1,324 @@
-import { LPHeader } from "@/components/lp/Header";
 import { LINE_URL_RECRUIT } from "@/lib/constants";
-import Link from "next/link";
 import Image from "next/image";
-import type { ReactNode } from "react";
+import Link from "next/link";
+import { Building2, ChevronDown, Dumbbell, GraduationCap, Smartphone, TrendingUp } from "lucide-react";
+import type { Metadata } from "next";
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+export const metadata: Metadata = {
+  title: "採用情報｜ABODY",
+  description:
+    "上野店・桜木町店・新宿店でパーソナルトレーナーとピラティスインストラクターを募集。正社員は月給28万円〜、業務委託は時給1,700円〜、インセンティブ30%〜。",
+};
+
+const POINTS = [
+  {
+    icon: Dumbbell,
+    title: "月100本以上のセッションも可能",
+    text: "豊富な指導経験を積める環境",
+  },
+  {
+    icon: GraduationCap,
+    title: "未経験から成長できる",
+    text: "定期的な研修・技術指導",
+  },
+  {
+    icon: Smartphone,
+    title: "SNS集客・営業も学べる",
+    text: "指導以外のスキルも身につく",
+  },
+  {
+    icon: TrendingUp,
+    title: "店舗責任者を目指せる",
+    text: "店舗運営・マネジメントに挑戦",
+  },
+  {
+    icon: Building2,
+    title: "将来の独立・開業を応援",
+    text: "店舗展開に関われる環境",
+  },
+] as const;
+
+const TEAM = [
+  { src: "/recruit-1.png", alt: "マシンで指導するトレーナー", caption: "日々のセッション" },
+  { src: "/recruit-2.png", alt: "フォームを確認するトレーナー", caption: "マンツーマン指導" },
+  { src: "/recruit-3.png", alt: "並んで立つ3人のトレーナー", caption: "一緒に働く仲間" },
+  { src: "/recruit-4.png", alt: "ジムで立つトレーナー", caption: "店舗でのトレーニング" },
+] as const;
+
+const STORES = [
+  {
+    name: "上野店",
+    access: "上野駅 徒歩3分",
+    roles: "トレーナー・ピラティス",
+    image: "/features/stretch.jpg",
+    alt: "上野店のトレーニング風景",
+  },
+  {
+    name: "桜木町店",
+    access: "桜木町駅 徒歩1分",
+    roles: "トレーナー・ピラティス",
+    image: "/features/pilates.png",
+    alt: "桜木町店のトレーニング風景",
+  },
+  {
+    name: "新宿店",
+    access: "新宿駅 徒歩5分",
+    roles: "トレーナー・ピラティス",
+    image: "/features/training.png",
+    alt: "新宿店のトレーニング風景",
+  },
+] as const;
+
+const REQUIREMENTS = [
+  {
+    label: "募集職種",
+    lines: ["パーソナルトレーナー", "ピラティスインストラクター"],
+  },
+  {
+    label: "募集店舗",
+    lines: ["上野店・新宿店・桜木町店"],
+  },
+  {
+    label: "契約形態",
+    lines: ["正社員・業務委託"],
+  },
+  {
+    label: "給与・報酬",
+    lines: ["月給28万円〜", "時給1,700円〜", "インセンティブ30%〜"],
+  },
+  {
+    label: "勤務時間",
+    lines: ["10:00〜22:00（シフト制）", "週2日〜・1日4時間〜", "希望休申請可能"],
+  },
+  {
+    label: "仕事内容",
+    lines: [
+      "パーソナルトレーニング指導",
+      "ピラティス指導",
+      "食事アドバイス",
+      "顧客サポート",
+      "SNS発信",
+      "店舗運営サポート",
+    ],
+    bullets: true,
+  },
+  {
+    label: "待遇",
+    lines: ["交通費支給", "正社員は社会保険完備", "休憩は6時間以上で45分、8時間以上で60分（休憩中も時給）"],
+  },
+  {
+    label: "応募条件",
+    lines: ["20〜35歳", "トレーニングが好きな方", "未経験でも応募できます"],
+  },
+] as const;
+
+function Jump({ href }: { href: string }) {
   return (
-    <section className="bg-white rounded-2xl shadow-soft border border-neutral-100 p-6 md:p-8">
-      <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-4 tracking-wide">
-        {title}
-      </h2>
-      <div className="text-sm sm:text-base text-neutral-700 space-y-3 leading-relaxed">
-        {children}
-      </div>
-    </section>
+    <div className="relative z-10 -mb-5 flex justify-center">
+      <a
+        href={href}
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-500 shadow-soft"
+        aria-label="次のセクションへ"
+      >
+        <ChevronDown className="h-5 w-5" />
+      </a>
+    </div>
   );
 }
 
 export default function RecruitPage() {
   return (
-    <>
-      <LPHeader />
-      <main className="pb-56 sm:pb-64">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8">
-          <div className="text-center mb-10">
-            <h1 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-wide">
-              求人募集
-            </h1>
-            <p className="mt-3 text-neutral-600">
-              【未経験OK】SNSに強い｜月100本以上のセッションも可能｜副業OK｜店舗拡大フェーズのトレーナー募集
-            </p>
+    <main className="bg-[#f3f6f7] pb-16 text-neutral-800">
+      <header className="flex items-center justify-between bg-white px-5 py-4 sm:px-8">
+        <Link href="/" className="text-lg font-bold tracking-tight text-neutral-900">
+          Abody
+        </Link>
+        <p className="text-xs font-semibold tracking-[0.18em] text-neutral-700">RECRUIT</p>
+      </header>
+
+      <section className="bg-[#12343c] text-white">
+        <div className="px-5 pb-8 pt-10 sm:px-8 sm:pt-14">
+          <p className="text-sm font-medium text-white/90">上野店・桜木町店・新宿店 採用強化中</p>
+          <h1 className="mt-3 text-[1.7rem] font-bold leading-snug tracking-wide sm:text-4xl">
+            好きな筋トレを、
+            <br />
+            自分のキャリアに。
+          </h1>
+          <p className="mt-4 text-sm text-white/80">
+            パーソナルトレーナー・ピラティスインストラクター募集
+          </p>
+
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="rounded-xl bg-white px-3 py-4 text-neutral-900 sm:px-4">
+              <p className="text-sm font-medium">正社員</p>
+              <p className="mt-1 whitespace-nowrap text-[17px] font-bold leading-tight text-abody-teal sm:text-2xl">
+                月給28万円〜
+              </p>
+            </div>
+            <div className="rounded-xl bg-white px-3 py-4 text-neutral-900 sm:px-4">
+              <p className="text-sm font-medium">業務委託</p>
+              <p className="mt-1 whitespace-nowrap text-[17px] font-bold leading-tight text-abody-teal sm:text-2xl">
+                時給1,700円〜
+              </p>
+            </div>
+            <div className="col-span-2 rounded-xl bg-[#fff6d8] px-4 py-4 text-neutral-900 ring-2 ring-[#f5c542]">
+              <p className="text-sm font-bold">インセンティブ</p>
+              <p className="mt-1 text-2xl font-bold leading-tight text-[#c2410c] sm:text-3xl">30%〜</p>
+            </div>
           </div>
 
-          <div className="space-y-8">
-            <Section title="Abodyで働く魅力">
-              <ul className="list-disc pl-6 space-y-2">
-                <li>
-                  圧倒的なセッション経験が積める環境：月100本以上のセッションを担当することも可能。短期間で指導経験を積み、トレーナーとして大きく成長できます。
-                </li>
-                <li>
-                  未経験OK・研修サポートあり：初心者指導に特化した環境のため、基礎から実践までしっかり学べます。
-                </li>
-                <li>
-                  副業・ダブルワークOK：まずは副業からスタートし、将来的に本業に切り替える働き方も可能です。
-                </li>
-                <li>
-                  SNS集客・営業スキルも学べる：指導だけでなく、トレーナーとして“選ばれる力”が身につきます。
-                </li>
-                <li>
-                  店舗拡大フェーズに関われる：今後の展開に伴い、運営・教育・マネジメントにも挑戦できます。
-                </li>
-              </ul>
-            </Section>
-
-            <Section title="募集内容">
-              <div className="space-y-2">
-                <p className="font-bold text-neutral-900">募集職種</p>
-                <ul className="list-disc pl-6 space-y-2">
-                  <li>インストラクター（スポーツトレーナー）</li>
-                  <li>
-                    ピラティスインストラクター
-                    <span className="text-neutral-600">（上野店・桜木町店・新宿店のみ募集）</span>
-                  </li>
-                </ul>
-                <p className="font-bold text-neutral-900">仕事内容</p>
-                <ul className="list-disc pl-6 space-y-2">
-                  <li>初心者向けパーソナルトレーニング指導</li>
-                  <li>食事アドバイス</li>
-                  <li>顧客サポート</li>
-                  <li>SNS発信や集客補助</li>
-                  <li>店舗運営サポート</li>
-                </ul>
-                <p>
-                  <span className="font-bold text-neutral-900">診療科目・サービス形態：</span>トレーニングジム
-                </p>
-              </div>
-            </Section>
-
-            <Section title="勤務地">
-              <ul className="list-disc pl-6 space-y-2">
-                <li>
-                  恵比寿店：東京都渋谷区恵比寿南1-14-9
-                </li>
-                <li>
-                  上野店：東京都台東区台東4-31-5オリオンビル4F
-                </li>
-                <li>
-                  桜木町店：横浜市中区野毛町2-59パストラル野毛マリヤ201
-                </li>
-                <li>
-                  新宿店：東京都新宿区西新宿7-22-39
-                </li>
-                <li>
-                  福岡店：福岡市中央区大名2-11-15 Shin-Akasakamon 3F
-                </li>
-              </ul>
-            </Section>
-
-            <Section title="給与">
-              <div className="space-y-2">
-                <p>
-                  <span className="font-bold text-neutral-900">【業務委託】</span> 月給280,000円〜350,000円
-                </p>
-                <p className="text-neutral-600">
-                  働きやすさ・待遇：正社員もしくは業務委託契約 / 280000円〜＋インセンティブ30%~
-                </p>
-                <ul className="list-disc pl-6 space-y-2">
-                  <li>未経験OK／経験者歓迎</li>
-                  <li>時給1700円〜</li>
-                  <li>インセンティブ30%</li>
-                  <li>交通費支給</li>
-                  <li>週2日〜OK／シフト自由</li>
-                  <li>副業・Wワーク可</li>
-                  <li>東京・横浜エリア勤務</li>
-                </ul>
-                <p>
-                  独立・開業支援あり／歩合制あり／社会保険完備／交通費支給／副業OK
-                </p>
-              </div>
-            </Section>
-
-            <Section title="勤務時間">
-              <div className="space-y-2">
-                <ul className="list-disc pl-6 space-y-2">
-                  <li>時短勤務相談可／午前のみ勤務／午後のみ勤務</li>
-                  <li>残業ほぼなし／残業月20時間以内</li>
-                  <li>スキマ時間勤務</li>
-                  <li>10:00〜22:00の間でシフト制</li>
-                  <li>1日4時間〜勤務OK</li>
-                  <li>週2日〜勤務可能（※副業・ダブルワーク歓迎）</li>
-                </ul>
-                <p className="font-bold text-neutral-900">休憩時間</p>
-                <ul className="list-disc pl-6 space-y-2">
-                  <li>6時間以上勤務：45分</li>
-                  <li>8時間以上勤務：60分</li>
-                  <li>※休憩時間も時給が発生します</li>
-                </ul>
-              </div>
-            </Section>
-
-            <Section title="休日">
-              <ul className="list-disc pl-6 space-y-2">
-                <li>週休2日</li>
-                <li>年間休日120日以上</li>
-                <li>週1日からOK</li>
-                <li>週2日からOK</li>
-                <li>月1シフト提出</li>
-                <li>シフト制／希望休の申請可能</li>
-              </ul>
-            </Section>
-
-            <Section title="応募要件">
-              <div className="space-y-4">
-                <div className="space-y-2">
-                  <p className="font-bold text-neutral-900">【必須条件】</p>
-                  <ul className="list-disc pl-6 space-y-2">
-                    <li>20〜35歳の方</li>
-                    <li>トレーニングや運動が好きな方</li>
-                    <li>人と話すことが好きな方</li>
-                    <li>成長意欲がある方</li>
-                    <li>責任感を持って仕事に取り組める方</li>
-                  </ul>
-                </div>
-                <div className="space-y-2">
-                  <p className="font-bold text-neutral-900">【歓迎条件】</p>
-                  <ul className="list-disc pl-6 space-y-2">
-                    <li>パーソナルトレーナー経験者</li>
-                    <li>未経験でもトレーナーを目指している方</li>
-                    <li>副業でスキルを身につけたい方</li>
-                    <li>将来トレーナーとして独立を考えている方</li>
-                    <li>SNS発信や集客に興味がある方</li>
-                    <li>店舗運営やマネジメントに挑戦したい方</li>
-                  </ul>
-                </div>
-
-                <div className="text-neutral-600">
-                  経験よりもやる気と人柄を重視します。未経験の方も安心してご応募ください。
-                </div>
-              </div>
-            </Section>
-
-            <section className="bg-white rounded-2xl shadow-soft border border-neutral-100 p-6 md:p-8">
-              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-4 tracking-wide">
-                働く雰囲気
-              </h2>
-              <div className="flex gap-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory">
-                <div className="snap-start flex-shrink-0 relative w-44 sm:w-52 aspect-square rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-100">
-                  <Image src="/recruit-1.png" alt="スタッフ写真1" fill className="object-cover" />
-                </div>
-                <div className="snap-start flex-shrink-0 relative w-44 sm:w-52 aspect-square rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-100">
-                  <Image src="/recruit-2.png" alt="スタッフ写真2" fill className="object-cover" />
-                </div>
-                <div className="snap-start flex-shrink-0 relative w-44 sm:w-52 aspect-square rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-100">
-                  <Image src="/recruit-3.png" alt="スタッフ写真3" fill className="object-cover" />
-                </div>
-                <div className="snap-start flex-shrink-0 relative w-44 sm:w-52 aspect-square rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-100">
-                  <Image src="/recruit-4.png" alt="スタッフ写真4" fill className="object-cover" />
-                </div>
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-500 mt-4">
-                スライドして写真をご覧ください。
-              </p>
-            </section>
-
-            <section className="bg-abody-teal rounded-2xl shadow-soft p-6 md:p-8">
-              <h2 className="text-lg sm:text-xl font-bold text-white tracking-wide mb-3">
-                応募は公式LINEから
-              </h2>
-              <p className="text-white/90 mb-6">
-                上記の内容をご確認のうえ、公式ラインからご応募ください。
-              </p>
-              <div className="flex justify-center">
-                <Link
-                  href={LINE_URL_RECRUIT}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block px-8 py-4 rounded-2xl bg-white text-abody-teal font-semibold hover:bg-neutral-100 transition-colors"
-                >
-                  公式LINEで応募
-                </Link>
-              </div>
-            </section>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {["未経験歓迎", "副業OK", "研修充実", "独立支援"].map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-white/25 px-3 py-1 text-xs text-white/90"
+              >
+                {tag}
+              </span>
+            ))}
           </div>
+
+          <a
+            href={LINE_URL_RECRUIT}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 flex flex-col items-center justify-center rounded-lg bg-[#22c55e] px-4 py-4 text-center text-white transition-colors hover:bg-[#16a34a]"
+          >
+            <span className="text-base font-bold sm:text-lg">LINEで気軽に相談する</span>
+            <span className="mt-0.5 text-xs text-white/90">まずはお話だけでも大歓迎！</span>
+          </a>
         </div>
-      </main>
-    </>
+      </section>
+      <Jump href="#why" />
+
+      <section id="why" className="bg-white px-5 pb-12 pt-12 sm:px-8">
+        <p className="text-center text-xs font-semibold tracking-[0.2em] text-neutral-400">WHY ABODY?</p>
+        <h2 className="mt-2 text-center text-xl font-bold text-neutral-900 sm:text-2xl">
+          Abodyで働く5つの魅力
+        </h2>
+        <ul className="mx-auto mt-8 max-w-xl space-y-5">
+          {POINTS.map((point) => (
+            <li key={point.title} className="flex items-center gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-abody-teal">
+                <point.icon className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block text-sm font-bold text-neutral-900 sm:text-base">{point.title}</span>
+                <span className="mt-0.5 block text-xs text-neutral-500 sm:text-sm">{point.text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <Jump href="#team" />
+
+      <section id="team" className="bg-[#f3f6f7] px-5 pb-12 pt-12 sm:px-8">
+        <p className="text-center text-xs font-semibold tracking-[0.2em] text-neutral-400">OUR TEAM</p>
+        <h2 className="mt-2 text-center text-xl font-bold text-neutral-900 sm:text-2xl">一緒に働く仲間たち</h2>
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {TEAM.map((photo) => (
+            <figure key={photo.src}>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-200">
+                <Image src={photo.src} alt={photo.alt} fill className="object-cover" sizes="(max-width: 640px) 100vw, 460px" />
+              </div>
+              <figcaption className="mt-2 text-sm text-neutral-600">{photo.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="mt-8 text-center text-sm font-bold text-neutral-700">スタッフ平均年齢28歳</p>
+        <p className="mx-auto mt-2 max-w-md text-center text-sm leading-relaxed text-neutral-600">
+          店舗を越えて交流し、お互いに成長できる環境を大切にしています。
+        </p>
+      </section>
+      <Jump href="#message" />
+
+      <section id="message" className="bg-[#eef3f4] px-5 pb-10 pt-12 sm:px-8">
+        <p className="text-center text-xs font-semibold tracking-[0.2em] text-neutral-400">MESSAGE</p>
+        <h2 className="mt-3 text-center text-xl font-bold leading-snug text-neutral-900 sm:text-2xl">
+          トレーニングを、
+          <br />
+          もっと身近な存在に。
+        </h2>
+        <div className="mx-auto mt-6 max-w-xl space-y-4 text-sm leading-relaxed text-neutral-700 sm:text-base">
+          <p>
+            僕たちAbodyは、初心者の方でもトレーニングを身近に感じ、運動が自然と生活の一部になるような環境をつくりたいと思っています。
+          </p>
+          <p>「運動が苦手」「続けられない」「頑張っているのに効果を実感できない」</p>
+          <p>
+            そんな方を一人でも減らし、トレーニングを通じて身体が変わる喜びや、運動する楽しさを知っていただくことが、僕たちの目指す未来です。
+          </p>
+          <p>Abodyは現在、年間2〜3店舗のペースで店舗展開を進めています。</p>
+          <p>
+            今後も「日本一継続しやすいパーソナルジム」を目指し、より多くの方にAbodyのサービスを届けられるよう、積極的に店舗を拡大していく予定です。
+          </p>
+          <p>そして、会社の成長とともに、働くスタッフ一人ひとりにも成長してほしいと思っています。</p>
+          <p>
+            トレーナーとしてのスキルアップはもちろん、店舗運営やマネジメント、新店舗の立ち上げなど、それぞれの目標や夢に挑戦できる環境をつくっていきたいです。
+          </p>
+          <p>まだまだ成長途中のAbodyだからこそ、一緒に挑戦できることがたくさんあります。</p>
+          <p>僕たちの想いに共感し、これからのAbodyを一緒につくってくれる仲間をお待ちしています！</p>
+          <p className="text-right text-sm text-neutral-800">代表　ともき</p>
+        </div>
+      </section>
+
+      <section id="stores" className="bg-[#e7eef0] px-5 py-8 sm:px-8">
+        <h2 className="text-center text-lg font-bold text-neutral-900">募集店舗</h2>
+        <ul className="mx-auto mt-5 max-w-xl divide-y divide-neutral-300/70">
+          {STORES.map((store) => (
+            <li key={store.name} className="flex items-center gap-4 py-4">
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-neutral-200">
+                <Image src={store.image} alt={store.alt} fill className="object-cover" sizes="64px" />
+              </div>
+              <div>
+                <p className="font-bold text-neutral-900">{store.name}</p>
+                <p className="mt-0.5 text-sm text-neutral-600">{store.access}</p>
+                <p className="text-sm text-neutral-600">{store.roles}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="bg-white px-5 py-8 sm:px-8">
+        <h2 className="text-center text-lg font-bold text-neutral-900">まずはお気軽にご相談ください</h2>
+        <a
+          href={LINE_URL_RECRUIT}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mx-auto mt-5 flex max-w-xl items-center justify-center rounded-lg bg-[#0f6f78] px-4 py-4 text-base font-bold text-white transition-colors hover:bg-[#0c5960]"
+        >
+          面接に応募する
+        </a>
+        <a
+          href={LINE_URL_RECRUIT}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mx-auto mt-4 block max-w-xl text-center text-sm font-medium text-abody-teal underline-offset-4 hover:underline"
+        >
+          店舗見学を希望する
+        </a>
+
+        <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-neutral-200 px-4 py-8 sm:px-8">
+          <p className="text-center text-xs font-medium tracking-[0.22em] text-neutral-400">RECRUITMENT</p>
+          <h3 className="mt-1 text-center text-2xl font-bold text-neutral-900">募集要項</h3>
+          <span className="mx-auto mt-2 block h-0.5 w-10 bg-abody-teal" />
+          <dl className="mt-6 divide-y divide-neutral-200">
+            {REQUIREMENTS.map((row) => (
+              <div
+                key={row.label}
+                className="grid grid-cols-[5.75rem_1fr] gap-x-4 py-5 text-sm sm:grid-cols-[8.5rem_1fr] sm:text-base"
+              >
+                <dt className="font-medium text-neutral-800">{row.label}</dt>
+                <dd className="space-y-1 text-neutral-700">
+                  {row.lines.map((line) => (
+                    <p key={line}>{"bullets" in row && row.bullets ? `・${line}` : line}</p>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    </main>
   );
 }
-
