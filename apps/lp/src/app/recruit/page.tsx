@@ -57,7 +57,7 @@ export default function RecruitPage() {
       <section className="bg-[#12343c] px-5 pb-7 pt-5 text-white sm:px-8 sm:py-10">
         <div className="grid gap-5 sm:grid-cols-2 sm:items-center">
           <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#284b52] sm:order-2 sm:aspect-[4/3]">
-            <Image src="/recruit/photos/stretch.webp" alt="笑顔でストレッチをサポートするAbodyのトレーナー" fill priority className="object-cover object-[50%_24%]" sizes="(max-width: 640px) 100vw, 460px" />
+            <Image src="/recruit-1.png" alt="トレーニングを指導するAbodyのトレーナー" fill priority className="object-cover object-center" sizes="(max-width: 640px) 100vw, 460px" />
           </div>
           <div className="sm:order-1">
             <p className="text-sm font-medium text-[#b8e7e6]">新宿・桜木町・上野 採用強化中</p>
@@ -141,7 +141,7 @@ export default function RecruitPage() {
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-neutral-700 sm:text-base">Abodyは完全個室・毎回マンツーマンの30分受け放題パーソナルジム。運動初心者のお客様にも、トレーニングやストレッチを通じて運動を続ける楽しさを届けています。</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <article className="overflow-hidden rounded-2xl bg-white">
-            <div className="relative aspect-video"><Image src="/recruit-1.png" alt="トレーニングを指導するスタッフ" fill className="object-cover" sizes="(max-width: 640px) 100vw, 460px" /></div>
+            <div className="relative aspect-video"><Image src="/recruit/photos/stretch.webp" alt="笑顔でストレッチをサポートするAbodyのトレーナー" fill className="object-cover object-[50%_24%]" sizes="(max-width: 640px) 100vw, 460px" /></div>
             <div className="p-4"><h3 className="font-bold text-neutral-900">トレーニング・ストレッチ指導</h3><p className="mt-1 text-sm text-neutral-600">一人ひとりの目標や身体の状態に合わせたマンツーマン指導。</p></div>
           </article>
           <article className="overflow-hidden rounded-2xl bg-white">
@@ -204,7 +204,6 @@ export default function RecruitPage() {
           </p>
           <p>まだまだ成長途中のAbodyだからこそ、一緒に挑戦できることがたくさんあります。</p>
           <p>僕たちの想いに共感し、これからのAbodyを一緒につくってくれる仲間をお待ちしています！</p>
-          <p className="text-right text-sm text-neutral-800">代表　ともき</p>
         </div>
       </section>
 
