@@ -13,8 +13,8 @@ const STEPS = [
     icon: MapPin,
     title: "2. 来店",
     description: "最寄りの店舗へお越しください。",
-    image: "/visit-step.png",
-    imageAlt: "ジムへ来店する様子",
+    image: "/visit-step.jpg",
+    imageAlt: "店舗のトレーニングマシン",
   },
   {
     icon: MessageCircle,
@@ -55,7 +55,7 @@ export function LPStep() {
                     alt={step.imageAlt}
                     fill
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    sizes="(max-width: 1023px) 50vw, 370px"
+                    sizes="(max-width: 1024px) 50vw, 33vw"
                   />
                   <div className="absolute top-2 left-2 sm:top-3 sm:left-3 w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-abody-teal/90 flex items-center justify-center shadow-md">
                     <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-white" strokeWidth={2} />

@@ -5,6 +5,8 @@ import {
   isGtagPreviewMode,
   isGoogleAdsVisitor,
   markGoogleAdsVisitorFromUrl,
+  FUKUOKA_LINE_CONVERSION_SEND_TO,
+  SAKURAGICHO_LINE_CONVERSION_SEND_TO,
   SHINJUKU_LINE_CONVERSION_SEND_TO,
 } from "@/lib/googleAdsTracking";
 
@@ -16,8 +18,10 @@ export function GoogleAdsVisitorTracker() {
     if (isGtagPreviewMode()) {
       console.log("[ABODY GTAG Preview] Tracker ready", {
         isGoogleAdsVisitor: isGoogleAdsVisitor(),
-        conversion: SHINJUKU_LINE_CONVERSION_SEND_TO,
-        hint: "新宿店LINEボタンをクリックして conversion 発火を確認してください",
+        shinjukuConversion: SHINJUKU_LINE_CONVERSION_SEND_TO,
+        sakuragichoConversion: SAKURAGICHO_LINE_CONVERSION_SEND_TO,
+        fukuokaConversion: FUKUOKA_LINE_CONVERSION_SEND_TO,
+        hint: "新宿店・桜木町店・福岡店のLINEボタンは、それぞれのコンバージョンだけを送信します",
       });
     }
   }, []);

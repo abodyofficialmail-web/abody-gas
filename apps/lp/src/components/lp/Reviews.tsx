@@ -82,12 +82,13 @@ export function LPReviews() {
         <p className="text-center text-sm text-neutral-500 mb-10 sm:mb-12 max-w-xl mx-auto">
           実際にご利用いただいた方からの感想です。
         </p>
-        <div className="flex overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 scrollbar-hide gap-4 sm:gap-6">
-          {REVIEWS.map((review) => (
-            <article
-              key={review.id}
-              className="flex-shrink-0 w-[85vw] sm:w-[420px] snap-start bg-white rounded-2xl p-6 sm:p-7 shadow-soft border border-neutral-100 flex flex-col"
-            >
+        <div className="overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 scrollbar-hide">
+          <div className="flex gap-4 sm:gap-6" style={{ width: "max-content" }}>
+            {REVIEWS.map((review) => (
+              <article
+                key={review.id}
+                className="flex-shrink-0 w-[85vw] sm:w-[420px] snap-start bg-white rounded-2xl p-6 sm:p-7 shadow-soft border border-neutral-100 flex flex-col"
+              >
               <div className="flex gap-3 mb-4">
                 <InitialAvatar initial={review.initial} />
                 <div className="min-w-0 flex-1">
@@ -108,7 +109,8 @@ export function LPReviews() {
                 ))}
               </div>
             </article>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

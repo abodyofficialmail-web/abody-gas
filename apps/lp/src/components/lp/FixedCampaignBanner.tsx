@@ -1,21 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { CampaignStoreModal } from "./CampaignStoreModal";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { CampaignSession } from "./CampaignSession";
 import {
+  CAMPAIGN_HEADLINE,
+  CAMPAIGN_IMAGE,
   CAMPAIGN_PRICE,
-  REGULAR_PRICE,
-  CAMPAIGN_OFFER,
+  CAMPAIGN_PRICE_UNIT,
+  CAMPAIGN_REGULAR_PRICE,
   CAMPAIGN_TITLE,
+  hideCampaignOn,
 } from "@/lib/campaign";
+import { CampaignStoreModal } from "@/components/lp/CampaignStoreModal";
 
 /** 常に下部に表示するキャンペーンバナー */
 export function LPFixedCampaignBanner() {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  if (pathname === "/trainers" || pathname === "/recruit" || pathname?.startsWith("/recruit/")) return null;
+  const [lineModalOpen, setLineModalOpen] = useState(false);
+  if (hideCampaignOn(pathname)) return null;
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-[100] bg-white shadow-[0_-4px_24px_rgba(0,0,0,0.12)] border-t border-abody-teal/20">
@@ -24,34 +27,41 @@ export function LPFixedCampaignBanner() {
           <a
             href="#campaign"
             className="flex-1 min-w-0 flex items-center gap-3 sm:gap-4 group"
-            aria-label="ボディメイクキャンペーンを見る"
+            aria-label={`${CAMPAIGN_TITLE}を見る`}
           >
             <div className="relative w-16 h-11 sm:w-20 sm:h-14 shrink-0 rounded-xl overflow-hidden flex-shrink-0 bg-neutral-100 flex items-center justify-center">
-              <CampaignSession compact />
+              <Image
+                src={CAMPAIGN_IMAGE}
+                alt=""
+                fill
+                className="object-contain object-center group-hover:scale-105 transition-transform duration-300"
+                sizes="80px"
+              />
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-sm sm:text-base font-bold text-abody-teal">{CAMPAIGN_TITLE}</p>
               <p className="text-base sm:text-lg font-bold text-neutral-900">
-                {CAMPAIGN_OFFER} {CAMPAIGN_PRICE}/月（税込）
+                {CAMPAIGN_HEADLINE} {CAMPAIGN_PRICE}
+                <span className="text-sm font-bold">{CAMPAIGN_PRICE_UNIT}</span>
               </p>
               <p className="text-sm text-neutral-600 mt-0.5">
-                通常月額 {REGULAR_PRICE}（税込）
+                通常月額 {CAMPAIGN_REGULAR_PRICE}（税込）
               </p>
             </div>
           </a>
           <button
             type="button"
-            onClick={() => setOpen(true)}
-            aria-haspopup="dialog"
-            aria-expanded={open}
-            className="sm:w-auto inline-flex items-center justify-center px-6 py-3 text-base font-bold rounded-xl bg-abody-teal text-white hover:bg-abody-teal-dark transition-colors text-center shrink-0"
+            onClick={() => setLineModalOpen(true)}
+            className="inline-flex w-full items-center justify-center px-6 py-3 text-base font-bold rounded-xl bg-abody-teal text-white hover:bg-abody-teal-dark transition-colors text-center shrink-0 sm:w-auto"
             aria-label="キャンペーン予約する"
+            aria-haspopup="dialog"
+            aria-expanded={lineModalOpen}
           >
             キャンペーン予約する
           </button>
-          <CampaignStoreModal isOpen={open} onClose={() => setOpen(false)} />
         </div>
       </div>
+      <CampaignStoreModal isOpen={lineModalOpen} onClose={() => setLineModalOpen(false)} />
     </div>
   );
 }

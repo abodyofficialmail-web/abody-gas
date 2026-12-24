@@ -11,7 +11,7 @@ type Props = {
   "aria-label"?: string;
 };
 
-/** 新宿店公式LINEへ遷移するCTA（Google広告経由のみCV計測） */
+/** 新宿店公式LINEへ遷移するCTA（クリック時のみCV計測） */
 export function ShinjukuLineLink({
   href = LINE_URL_SHINJUKU,
   className,

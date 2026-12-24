@@ -5,7 +5,19 @@ export const GOOGLE_ADS_VISITOR_KEY = "google_ads_visitor";
 export const GTAG_PREVIEW_KEY = "gtag_preview";
 
 /** 新宿店_公式LINE追加 */
-export const SHINJUKU_LINE_CONVERSION_SEND_TO = "AW-17030988109/6p08CJylobOcEM2Cgbk_";
+export const SHINJUKU_LINE_CONVERSION_SEND_TO =
+  "AW-17030988109/6p08CJylob0cEM2Cgbk_";
+export const SHINJUKU_STORE_ID = "shinjuku";
+
+/** 桜木町店_公式LINE追加 */
+export const SAKURAGICHO_LINE_CONVERSION_SEND_TO =
+  "AW-17030988109/QxeECNPHwYkcEM2Cgbk_";
+export const SAKURAGICHO_STORE_ID = "sakuragicho";
+
+/** 福岡店_公式LINE追加 */
+export const FUKUOKA_LINE_CONVERSION_SEND_TO =
+  "AW-17030988109/bMBkCP-pvbcdEM2Cgbk_";
+export const FUKUOKA_STORE_ID = "fukuoka";
 
 const LINE_NAVIGATION_DELAY_MS = 300;
 const LOG_PREFIX = "[ABODY GTAG Preview]";
@@ -68,55 +80,155 @@ export function isGoogleAdsVisitor(): boolean {
   return localStorage.getItem(GOOGLE_ADS_VISITOR_KEY) === "true";
 }
 
-/** 新宿店LINEへ遷移（Google広告経由の訪問者のみコンバージョン送信） */
+let shinjukuConversionSent = false;
+
+/** 新宿店LINEへ遷移。クリック時にコンバージョンを1回だけ送り、遷移は止めない */
 export function navigateToShinjukuLine(lineUrl: string): void {
+  let navigated = false;
   const go = () => {
-    gtagLog("LINEへ遷移", { lineUrl });
+    if (navigated) return;
+    navigated = true;
+    gtagLog("LINEへ遷移", { lineUrl, storeId: SHINJUKU_STORE_ID });
     window.location.href = lineUrl;
   };
 
-  const isAdsVisitor = isGoogleAdsVisitor();
-
   gtagLog("新宿店LINE CTA クリック", {
     lineUrl,
-    isGoogleAdsVisitor: isAdsVisitor,
     conversion: SHINJUKU_LINE_CONVERSION_SEND_TO,
+    alreadySent: shinjukuConversionSent,
   });
 
-  if (!isAdsVisitor) {
-    gtagLog("コンバージョン送信スキップ（Google広告経由ではない）");
+  if (shinjukuConversionSent) {
     go();
     return;
   }
 
   const gtag = (window as unknown as { gtag?: GtagFn }).gtag;
-  if (typeof gtag === "function") {
-    gtagLog("コンバージョン送信: 新宿店_公式LINE追加", {
-      send_to: SHINJUKU_LINE_CONVERSION_SEND_TO,
-      event: "conversion",
-    });
-    gtag("event", "conversion", {
-      send_to: SHINJUKU_LINE_CONVERSION_SEND_TO,
-    });
-  } else {
+  if (typeof gtag !== "function") {
     gtagLog("コンバージョン送信失敗: gtag が未定義", { gtagType: typeof gtag });
+    go();
+    return;
   }
 
-  gtagLog(`LINE遷移を ${LINE_NAVIGATION_DELAY_MS}ms 後に実行`);
+  shinjukuConversionSent = true;
+  gtagLog("コンバージョン送信: 新宿店_公式LINE追加", {
+    send_to: SHINJUKU_LINE_CONVERSION_SEND_TO,
+    event: "conversion",
+  });
+  gtag("event", "conversion", {
+    send_to: SHINJUKU_LINE_CONVERSION_SEND_TO,
+    event_callback: go,
+  });
   setTimeout(go, LINE_NAVIGATION_DELAY_MS);
 }
 
-/** 新宿店以外のLINEへ遷移（コンバージョン計測なし） */
+/** 新宿店・桜木町店以外のLINEへ遷移（コンバージョン計測なし） */
 export function navigateToLine(lineUrl: string): void {
-  gtagLog("新宿店以外のLINE CTA クリック（コンバージョン計測なし）", { lineUrl });
+  gtagLog("コンバージョン対象外のLINE CTA クリック", { lineUrl });
   window.location.href = lineUrl;
 }
 
-/** 店舗IDに応じてLINE遷移（新宿店のみ条件付きコンバージョン） */
+let sakuragichoConversionSent = false;
+
+/** 桜木町店LINEへ遷移。クリック時にコンバージョンを1回だけ送り、遷移は止めない */
+export function navigateToSakuragichoLine(lineUrl: string): void {
+  let navigated = false;
+  const go = () => {
+    if (navigated) return;
+    navigated = true;
+    gtagLog("LINEへ遷移", { lineUrl, storeId: SAKURAGICHO_STORE_ID });
+    window.location.href = lineUrl;
+  };
+
+  gtagLog("桜木町店LINE CTA クリック", {
+    lineUrl,
+    conversion: SAKURAGICHO_LINE_CONVERSION_SEND_TO,
+    alreadySent: sakuragichoConversionSent,
+  });
+
+  if (sakuragichoConversionSent) {
+    go();
+    return;
+  }
+
+  const gtag = (window as unknown as { gtag?: GtagFn }).gtag;
+  if (typeof gtag !== "function") {
+    gtagLog("コンバージョン送信失敗: gtag が未定義", { gtagType: typeof gtag });
+    go();
+    return;
+  }
+
+  sakuragichoConversionSent = true;
+  gtagLog("コンバージョン送信: 桜木町店_公式LINE追加", {
+    send_to: SAKURAGICHO_LINE_CONVERSION_SEND_TO,
+    event: "conversion",
+    value: 1.0,
+    currency: "JPY",
+  });
+  gtag("event", "conversion", {
+    send_to: SAKURAGICHO_LINE_CONVERSION_SEND_TO,
+    value: 1.0,
+    currency: "JPY",
+    event_callback: go,
+  });
+  setTimeout(go, LINE_NAVIGATION_DELAY_MS);
+}
+
+let fukuokaConversionSent = false;
+
+/** 福岡店LINEへ遷移。クリック時にコンバージョンを1回だけ送り、遷移は止めない */
+export function navigateToFukuokaLine(lineUrl: string): void {
+  let navigated = false;
+  const go = () => {
+    if (navigated) return;
+    navigated = true;
+    gtagLog("LINEへ遷移", { lineUrl, storeId: FUKUOKA_STORE_ID });
+    window.location.href = lineUrl;
+  };
+
+  gtagLog("福岡店LINE CTA クリック", {
+    lineUrl,
+    conversion: FUKUOKA_LINE_CONVERSION_SEND_TO,
+    alreadySent: fukuokaConversionSent,
+  });
+
+  if (fukuokaConversionSent) {
+    go();
+    return;
+  }
+
+  const gtag = (window as unknown as { gtag?: GtagFn }).gtag;
+  if (typeof gtag !== "function") {
+    gtagLog("コンバージョン送信失敗: gtag が未定義", { gtagType: typeof gtag });
+    go();
+    return;
+  }
+
+  fukuokaConversionSent = true;
+  gtagLog("コンバージョン送信: 福岡店_公式LINE追加", {
+    send_to: FUKUOKA_LINE_CONVERSION_SEND_TO,
+    event: "conversion",
+  });
+  gtag("event", "conversion", {
+    send_to: FUKUOKA_LINE_CONVERSION_SEND_TO,
+    event_callback: go,
+  });
+  setTimeout(go, LINE_NAVIGATION_DELAY_MS);
+}
+
+/** 店舗IDに応じてLINE遷移（新宿店・桜木町店・福岡店のみ各コンバージョン） */
 export function navigateToStoreLine(storeId: string, lineUrl: string): void {
   gtagLog("店舗LINE CTA クリック", { storeId, lineUrl });
-  if (storeId === "shinjuku") {
+  if (storeId === SHINJUKU_STORE_ID) {
     navigateToShinjukuLine(lineUrl);
+    return;
+  }
+  if (storeId === SAKURAGICHO_STORE_ID) {
+    navigateToSakuragichoLine(lineUrl);
+    return;
+  }
+  if (storeId === FUKUOKA_STORE_ID) {
+    navigateToFukuokaLine(lineUrl);
     return;
   }
   navigateToLine(lineUrl);

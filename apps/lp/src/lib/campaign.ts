@@ -1,9 +1,16 @@
-export const CAMPAIGN_TITLE = "12月キャンペーン";
+/** 11月キャンペーン（LP共通） */
+export const CAMPAIGN_IMAGE = "/campaign.jpg";
+export const CAMPAIGN_IMAGE_ALT =
+  "Abody 11月限定 今年最後のボディメイク応援キャンペーン 最初の2ヶ月半額 通常月額30,800円が15,400円/月（税込） 11月6日から11月23日まで";
+
+export const CAMPAIGN_TITLE = "11月キャンペーン";
 export const CAMPAIGN_SUBTITLE = "今年最後のボディメイク応援キャンペーン";
-export const CAMPAIGN_PERIOD = "12月限定";
-export const REGULAR_PRICE = "30,800円";
+export const CAMPAIGN_PERIOD = "11/6（金）〜11/23（月・祝）";
+export const CAMPAIGN_HEADLINE = "最初の2ヶ月 半額";
+export const CAMPAIGN_REGULAR_PRICE = "30,800円";
 export const CAMPAIGN_PRICE = "15,400円";
-export const CAMPAIGN_OFFER = "最初の2ヶ月 半額";
+export const CAMPAIGN_PRICE_UNIT = "/月（税込）";
+export const CAMPAIGN_POINTS = ["通い放題", "完全個室", "月10回保証", "プロテイン提供あり"] as const;
 
 export const CAMPAIGN_STORES = [
   {
@@ -39,4 +46,12 @@ export const CAMPAIGN_STORES = [
 ] as const;
 
 export const CAMPAIGN_BAR_TEXT =
-  `【${CAMPAIGN_TITLE}】${CAMPAIGN_OFFER} ${CAMPAIGN_PRICE}/月（税込）`;
+  "【11月CP】最初の2ヶ月半額 15,400円/月（税込）｜11/6〜11/23";
+
+export const CAMPAIGN_HIDDEN_PATHS = ["/trainers", "/recruit", "/booking"] as const;
+
+export function hideCampaignOn(pathname: string) {
+  return CAMPAIGN_HIDDEN_PATHS.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`)
+  );
+}

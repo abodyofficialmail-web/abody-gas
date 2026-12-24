@@ -46,7 +46,7 @@ export function CampaignStoreModal({ isOpen, onClose }: Props) {
 
   const modal = (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50"
+      className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/50"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -63,7 +63,7 @@ export function CampaignStoreModal({ isOpen, onClose }: Props) {
           <button
             type="button"
             onClick={onClose}
-            className="w-auto bg-transparent p-2 rounded-full text-neutral-500 hover:bg-neutral-100 hover:text-neutral-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-abody-teal"
+            className="p-2 rounded-full text-neutral-500 hover:bg-neutral-100 hover:text-neutral-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-abody-teal"
             aria-label="閉じる"
           >
             <X className="w-5 h-5" />
@@ -71,7 +71,7 @@ export function CampaignStoreModal({ isOpen, onClose }: Props) {
         </div>
         <div className="p-6 space-y-4">
           <p className="text-sm text-neutral-600">
-            ご希望の店舗を選び、LINEで無料体験をご予約ください。
+            11月キャンペーンの予約はLINEで完了します。店舗を選んでください。
           </p>
           {CAMPAIGN_STORES.map((store) => (
             <div
@@ -86,7 +86,7 @@ export function CampaignStoreModal({ isOpen, onClose }: Props) {
                 url={LINE_URL_BY_STORE[store.id] ?? "#"}
                 className={`inline-flex items-center justify-center h-12 px-6 rounded-xl font-semibold transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-offset-2 ${store.buttonClass}`}
               >
-                この店舗で予約
+                {store.name}の公式LINE
               </LineLinkModal>
             </div>
           ))}
