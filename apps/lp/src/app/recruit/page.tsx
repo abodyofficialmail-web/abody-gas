@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Building2, ChevronDown, Dumbbell, GraduationCap, MapPin, Smartphone, TrendingUp, Users } from "lucide-react";
+import { Building2, ChevronDown, Dumbbell, GraduationCap, MapPin, Smartphone, TrendingUp } from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { RecruitLineLink, RecruitStickyBar } from "./RecruitActions";
@@ -19,10 +19,10 @@ const POINTS = [
 ] as const;
 
 const TEAM = [
-  { src: "/recruit-1.png", alt: "マシンで指導するトレーナー", caption: "日々のセッション" },
-  { src: "/recruit-2.png", alt: "フォームを確認するトレーナー", caption: "マンツーマン指導" },
-  { src: "/recruit-3.png", alt: "並んで立つ3人のトレーナー", caption: "一緒に働く仲間" },
-  { src: "/recruit-4.png", alt: "ジムで立つトレーナー", caption: "店舗でのトレーニング" },
+  { src: "/recruit/photos/cleanup.webp", alt: "地域の清掃活動に参加するAbodyのスタッフ", caption: "地域のゴミ拾い活動", fit: "object-cover object-[50%_56%]" },
+  { src: "/recruit/photos/partners.webp", alt: "ジムで並ぶ2人のトレーナー", caption: "トレーナー同士の交流", fit: "object-cover object-[50%_30%]" },
+  { src: "/recruit-3.png", alt: "並んで立つ3人のAbodyトレーナー", caption: "一緒に働く仲間", fit: "object-cover object-center" },
+  { src: "/recruit/photos/competition.webp", alt: "ボディコンテストのステージに立つトレーナー", caption: "競技経験も活かせる環境", fit: "object-contain bg-neutral-900" },
 ] as const;
 
 const STORES = ["新宿店", "桜木町店（横浜）", "上野店"] as const;
@@ -57,7 +57,7 @@ export default function RecruitPage() {
       <section className="bg-[#12343c] px-5 pb-7 pt-5 text-white sm:px-8 sm:py-10">
         <div className="grid gap-5 sm:grid-cols-2 sm:items-center">
           <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#284b52] sm:order-2 sm:aspect-[4/3]">
-            <Image src="/recruit-3.png" alt="Abodyのトレーナーたち" fill priority className="object-cover object-center" sizes="(max-width: 640px) 100vw, 460px" />
+            <Image src="/recruit/photos/stretch.webp" alt="笑顔でストレッチをサポートするAbodyのトレーナー" fill priority className="object-cover object-[50%_24%]" sizes="(max-width: 640px) 100vw, 460px" />
           </div>
           <div className="sm:order-1">
             <p className="text-sm font-medium text-[#b8e7e6]">新宿・桜木町・上野 採用強化中</p>
@@ -78,9 +78,9 @@ export default function RecruitPage() {
         </div>
         <p className="mt-2 text-xs leading-relaxed text-white/80">インセンティブあり。給与・報酬の適用条件や勤務条件は個別にご案内します。</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          {["研修あり", "副業相談可", "店舗運営・独立を目指せる"].map(tag => <span key={tag} className="rounded-full border border-white/30 px-3 py-1 text-xs text-white">{tag}</span>)}
+          {["未経験歓迎", "研修あり", "副業相談可", "店舗運営・独立を目指せる"].map(tag => <span key={tag} className="rounded-full border border-white/30 px-3 py-1 text-xs text-white">{tag}</span>)}
         </div>
-        <RecruitLineLink intent="consult" location="hero" className={green + " mt-5 text-base"}>LINEで気軽に相談する</RecruitLineLink>
+        <RecruitLineLink intent="consult" location="hero" className={green + " mt-5 text-base"}>LINEで応募・相談する</RecruitLineLink>
         <p className="mt-2 text-center text-xs text-white/90">まずはお話や店舗見学だけでも大歓迎！</p>
       </section>
 
@@ -97,6 +97,45 @@ export default function RecruitPage() {
         </ul>
       </section>
 
+      <section id="requirements" className="scroll-mt-4 bg-[#eef3f4] px-5 py-10 sm:px-8">
+        <Heading eyebrow="RECRUITMENT">募集要項</Heading>
+        <p className="mt-2 text-center text-sm text-neutral-600">ご希望に合わせて契約形態を相談できます。</p>
+        <div className="mx-auto mt-6 grid max-w-3xl gap-4 sm:grid-cols-2">
+          <article className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+            <h3 className="!mb-0 bg-[#0f6f78] px-5 py-3 text-center text-lg font-bold text-white">正社員</h3>
+            <div className="p-5"><p className="text-3xl font-bold text-[#0f766e]">月給28万円〜</p><p className="mt-1 text-xs text-neutral-600">適用条件・試用期間は個別にご案内</p>
+              <ul className="mt-4 divide-y divide-neutral-200 text-sm text-neutral-700"><li className="py-3">社会保険完備</li><li className="py-3">交通費支給</li><li className="py-3">シフト制</li><li className="py-3">休日・勤務時間は面談時にご案内</li></ul>
+            </div>
+          </article>
+          <article className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+            <h3 className="!mb-0 bg-[#354b53] px-5 py-3 text-center text-lg font-bold text-white">業務委託</h3>
+            <div className="p-5"><p className="text-3xl font-bold text-[#0f766e]">時給1,700円〜</p><p className="mt-1 text-xs text-neutral-600">報酬の適用条件は個別にご案内</p>
+              <ul className="mt-4 divide-y divide-neutral-200 text-sm text-neutral-700"><li className="py-3">勤務日数・時間は相談可能</li><li className="py-3">副業・ダブルワーク相談可</li><li className="py-3">交通費・報酬の条件は面談時にご案内</li><li className="py-3">希望休の相談可</li></ul>
+            </div>
+          </article>
+        </div>
+        <dl className="mx-auto mt-4 max-w-3xl divide-y divide-neutral-200 rounded-2xl border border-neutral-200 bg-white px-4 sm:px-6">
+          {[
+            ["募集職種", "パーソナルトレーナー／ピラティスインストラクター"],
+            ["勤務店舗", "新宿店・桜木町店・上野店"],
+            ["インセンティブ", "あり（対象・計算方法は個別にご案内）"],
+            ["応募条件", "運動が好きな方、人と接することが好きな方。未経験歓迎・トレーニング経験者・競技経験者歓迎。"],
+            ["研修", "定期的な研修、技術指導。詳細は面談時にご案内。"],
+          ].map(([label, value]) => <div key={label} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-3 py-4 text-sm sm:grid-cols-[9rem_minmax(0,1fr)]"><dt className="font-bold text-neutral-900">{label}</dt><dd className="leading-relaxed text-neutral-700">{value}</dd></div>)}
+        </dl>
+      </section>
+
+      <section id="stores" className="bg-white px-5 py-10 sm:px-8">
+        <Heading eyebrow="LOCATION">募集店舗</Heading>
+        <div className="mx-auto mt-6 grid max-w-2xl gap-3 sm:grid-cols-3">
+          {STORES.map(name => <div key={name} className="rounded-xl border border-neutral-200 bg-[#f8faf9] p-4">
+            <MapPin className="h-5 w-5 text-[#0f766e]" aria-hidden="true" />
+            <h3 className="mt-2 font-bold text-neutral-900">{name}</h3>
+            <p className="mt-1 text-xs leading-relaxed text-neutral-600">トレーナー・ピラティスインストラクター</p>
+          </div>)}
+        </div>
+      </section>
+
       <section id="work" className="bg-[#eef3f4] px-5 py-10 sm:px-8 sm:py-12">
         <Heading eyebrow="WORK STYLE">お客様の「続けられる」を支える仕事</Heading>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-neutral-700 sm:text-base">Abodyは完全個室・毎回マンツーマンの30分受け放題パーソナルジム。運動初心者のお客様にも、トレーニングやストレッチを通じて運動を続ける楽しさを届けています。</p>
@@ -105,12 +144,14 @@ export default function RecruitPage() {
             <div className="relative aspect-video"><Image src="/recruit-1.png" alt="トレーニングを指導するスタッフ" fill className="object-cover" sizes="(max-width: 640px) 100vw, 460px" /></div>
             <div className="p-4"><h3 className="font-bold text-neutral-900">トレーニング・ストレッチ指導</h3><p className="mt-1 text-sm text-neutral-600">一人ひとりの目標や身体の状態に合わせたマンツーマン指導。</p></div>
           </article>
-          <article className="rounded-2xl bg-white p-5">
-            <Users className="h-7 w-7 text-[#0f766e]" aria-hidden="true" />
-            <h3 className="mt-3 font-bold text-neutral-900">お客様のサポート・店舗運営</h3>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-neutral-700">
-              <li>食事アドバイス・会員様へのフォロー</li><li>指導記録・セッション準備</li><li>SNS発信・集客・店舗運営サポート</li><li>ピラティス指導（該当職種）</li>
-            </ul>
+          <article className="overflow-hidden rounded-2xl bg-white">
+            <div className="relative aspect-video"><Image src="/recruit/photos/gym.webp" alt="Abodyの個室トレーニング設備" fill className="object-cover object-[50%_48%]" sizes="(max-width: 640px) 100vw, 460px" /></div>
+            <div className="p-4">
+              <h3 className="font-bold text-neutral-900">お客様のサポート・店舗運営</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-neutral-700">
+                <li>食事アドバイス・会員様へのフォロー</li><li>指導記録・セッション準備</li><li>SNS発信・集客・店舗運営サポート</li><li>ピラティス指導（該当職種）</li>
+              </ul>
+            </div>
           </article>
         </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -129,7 +170,7 @@ export default function RecruitPage() {
         <Heading eyebrow="OUR TEAM">一緒に働く仲間たち</Heading>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
           {TEAM.map(photo => <figure key={photo.src}>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-neutral-100"><Image src={photo.src} alt={photo.alt} fill className="object-cover" sizes="(max-width: 640px) 50vw, 460px" /></div>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-neutral-100"><Image src={photo.src} alt={photo.alt} fill className={photo.fit} sizes="(max-width: 640px) 50vw, 460px" /></div>
             <figcaption className="mt-1 text-xs text-neutral-600 sm:text-sm">{photo.caption}</figcaption>
           </figure>)}
         </div>
@@ -167,45 +208,6 @@ export default function RecruitPage() {
         </div>
       </section>
 
-
-      <section id="stores" className="bg-white px-5 py-10 sm:px-8">
-        <Heading eyebrow="LOCATION">募集店舗</Heading>
-        <div className="mx-auto mt-6 grid max-w-2xl gap-3 sm:grid-cols-3">
-          {STORES.map(name => <div key={name} className="rounded-xl border border-neutral-200 bg-[#f8faf9] p-4">
-            <MapPin className="h-5 w-5 text-[#0f766e]" aria-hidden="true" />
-            <h3 className="mt-2 font-bold text-neutral-900">{name}</h3>
-            <p className="mt-1 text-xs leading-relaxed text-neutral-600">トレーナー・ピラティスインストラクター</p>
-          </div>)}
-        </div>
-      </section>
-
-      <section id="requirements" className="scroll-mt-4 bg-[#eef3f4] px-5 py-10 sm:px-8">
-        <Heading eyebrow="RECRUITMENT">募集要項</Heading>
-        <p className="mt-2 text-center text-sm text-neutral-600">ご希望に合わせて契約形態を相談できます。</p>
-        <div className="mx-auto mt-6 grid max-w-3xl gap-4 sm:grid-cols-2">
-          <article className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-            <h3 className="!mb-0 bg-[#0f6f78] px-5 py-3 text-center text-lg font-bold text-white">正社員</h3>
-            <div className="p-5"><p className="text-3xl font-bold text-[#0f766e]">月給28万円〜</p><p className="mt-1 text-xs text-neutral-600">適用条件・試用期間は個別にご案内</p>
-              <ul className="mt-4 divide-y divide-neutral-200 text-sm text-neutral-700"><li className="py-3">社会保険完備</li><li className="py-3">交通費支給</li><li className="py-3">シフト制</li><li className="py-3">休日・勤務時間は面談時にご案内</li></ul>
-            </div>
-          </article>
-          <article className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-            <h3 className="!mb-0 bg-[#354b53] px-5 py-3 text-center text-lg font-bold text-white">業務委託</h3>
-            <div className="p-5"><p className="text-3xl font-bold text-[#0f766e]">時給1,700円〜</p><p className="mt-1 text-xs text-neutral-600">報酬の適用条件は個別にご案内</p>
-              <ul className="mt-4 divide-y divide-neutral-200 text-sm text-neutral-700"><li className="py-3">勤務日数・時間は相談可能</li><li className="py-3">副業・ダブルワーク相談可</li><li className="py-3">交通費・報酬の条件は面談時にご案内</li><li className="py-3">希望休の相談可</li></ul>
-            </div>
-          </article>
-        </div>
-        <dl className="mx-auto mt-4 max-w-3xl divide-y divide-neutral-200 rounded-2xl border border-neutral-200 bg-white px-4 sm:px-6">
-          {[
-            ["募集職種", "パーソナルトレーナー／ピラティスインストラクター"],
-            ["勤務店舗", "新宿店・桜木町店・上野店"],
-            ["インセンティブ", "あり（対象・計算方法は個別にご案内）"],
-            ["応募条件", "運動が好きな方、人と接することが好きな方。未経験歓迎・トレーニング経験者・競技経験者歓迎。"],
-            ["研修", "定期的な研修、技術指導。詳細は面談時にご案内。"],
-          ].map(([label, value]) => <div key={label} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-3 py-4 text-sm sm:grid-cols-[9rem_minmax(0,1fr)]"><dt className="font-bold text-neutral-900">{label}</dt><dd className="leading-relaxed text-neutral-700">{value}</dd></div>)}
-        </dl>
-      </section>
 
       <section id="faq" className="bg-white px-5 py-10 sm:px-8">
         <Heading eyebrow="FAQ">よくある質問</Heading>
